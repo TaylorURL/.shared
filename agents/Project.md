@@ -6,7 +6,7 @@ Elements that more than one TaylorURL site uses, as React components in one pack
 
 ## Using it on a site
 
-- Install it pinned to a tag: `npm install github:TaylorURL/shared#v<version>`. Move a site's pin only on purpose; a site picks up a change only then.
+- Install it pinned to a tag: `npm install github:TaylorURL/.shared#v<version>`. Move a site's pin only on purpose; a site picks up a change only then.
 - Import an element from its own path: `import SplitRail from '@taylorurl/shared/split-rail'`. The package has no root import.
 - Server rendering through Vite needs `@taylorurl/shared` in `ssr.noExternal`.
 - Sites pinned to `v2026.36.0` or older install the footer bar as `@taylorurl/split-rail` from `github:TaylorURL/split-rail`, which GitHub redirects here. Never create another TaylorURL repo named `split-rail`, or those installs break. To move such a site, swap the dependency and change its imports to the path above.
