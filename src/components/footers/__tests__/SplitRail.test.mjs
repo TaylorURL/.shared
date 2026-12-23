@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createElement } from 'react'
-import SplitRail from '../index.js'
+import SplitRail from '../SplitRail.js'
 
 // Site checks find the bar by [data-taylorurl-bar] and [data-tu-right] and count taylorurl.com
 // links excluding /status; dropping one makes every site report the bar missing.
