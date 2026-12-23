@@ -1,23 +1,21 @@
 {
-  "name": "@taylorurl/split-rail",
-  "version": "2026.44.2",
-  "description": "The \"Built by TaylorURL\" footer bar on TaylorURL sites, as a React component",
+  "name": "@taylorurl/shared",
+  "version": "2026.52.0",
+  "description": "Elements shared by TaylorURL sites, as React components",
   "type": "module",
-  "main": "./src/index.js",
-  "module": "./src/index.js",
   "exports": {
-    ".": "./src/index.js"
+    "./split-rail": "./src/components/footers/SplitRail.js"
   },
   "files": [
     "src",
-    "!src/__tests__"
+    "!src/**/__tests__"
   ],
   "sideEffects": false,
   "scripts": {
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "node src/__tests__/index.test.mjs"
+    "test": "node --test"
   },
   "peerDependencies": {
     "react": ">=17"
@@ -25,7 +23,7 @@
   "license": "UNLICENSED",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/TaylorURL/split-rail.git"
+    "url": "git+https://github.com/TaylorURL/shared.git"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

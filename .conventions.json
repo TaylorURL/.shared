@@ -1,6 +1,6 @@
 {
   "src": ["src"],
-  "entry": ["src/index.js"],
+  "entry": [],
   "acronyms": ["URL", "CSS"],
   "names": ["Trenton", "Trent", "Taylor"],
   "keep": [],
