@@ -15,7 +15,7 @@ Elements that more than one TaylorURL site uses, as React components in one pack
 
 1. Put the component in `src/components/<domain>/<Element>.js`, with the element as its default export. The domain is plural and says where the element sits on a page, like `footers/`.
 2. Add its path to `exports` in package.json, in kebab-case: `"./<element>": "./src/components/<domain>/<Element>.js"`. A site cannot import a file that is not listed.
-3. Put its rules in `agents/<Element>.md` and add a line for it at the top of this file.
+3. Put its rules in `.agents/<Element>.md` and add a line for it at the top of this file.
 
 ## Rules for every element
 
@@ -24,7 +24,7 @@ Elements that more than one TaylorURL site uses, as React components in one pack
 - Ship its styles in a `<style>` element scoped to a data attribute the element owns. Add no CSS import.
 - Take colors from the page through `currentColor` or a `--tu-` CSS variable, so one element fits every client's brand.
 - Never import one element from another. A site that uses one must not load the rest.
-- `__tests__/` folders and `agents/` are left out of the package by `files` in package.json; keep them out.
+- `__tests__/` folders and `.agents/` are left out of the package by `files` in package.json; keep them out.
 
 ## Commands
 
