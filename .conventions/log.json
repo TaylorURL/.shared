@@ -1,0 +1,25 @@
+{
+  "ran": "2026-12-31",
+  "rules": {
+    "folders": 1,
+    "names": 1,
+    "migrations": 1,
+    "shared-state": 1,
+    "tests": 1,
+    "comments": 1,
+    "md-files": 2,
+    "what-stays-as-it-is": 1
+  },
+  "files": {
+    ".agents/Project.md": "d4166f61bbc0 md-files:2ef1e9b8548a",
+    ".agents/SplitRail.md": "cd7840b2c0fc md-files:c61104eb4aa4",
+    "README.md": "13b1cdc86b4d",
+    "eslint.config.js": "fd74f850f89a",
+    "src/components/footers/SplitRail.js": "c9794687dfd5",
+    "src/components/footers/__tests__/SplitRail.test.mjs": "f55152a938cc tests:5908885d71eb"
+  },
+  "states": {},
+  "kept": {},
+  "misses": [],
+  "seal": "352cab401c23"
+}
