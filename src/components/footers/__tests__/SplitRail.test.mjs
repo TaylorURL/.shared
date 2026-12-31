@@ -2,8 +2,8 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { createElement } from 'react'
 import SplitRail from '../SplitRail.js'
 
-// Site checks find the bar by [data-taylorurl-bar] and [data-tu-right] and count taylorurl.com
-// links excluding /status; dropping one makes every site report the bar missing.
+// Site stylesheets restyle the bar through [data-taylorurl-bar] and [data-tu-right], and a site's
+// prerender fails without the first, so dropping either breaks the sites that use it.
 const cases = []
 
 function check(name, ok, detail) {
@@ -15,7 +15,7 @@ const bare = renderToStaticMarkup(createElement(SplitRail))
 const dated = renderToStaticMarkup(createElement(SplitRail, { year: 2019 }))
 
 check(
-  'carries the rail marker the probe finds it by',
+  'carries the bar marker',
   withVersion.includes('data-taylorurl-bar'),
   withVersion.slice(0, 60)
 )
@@ -31,19 +31,19 @@ check(
   'no status link'
 )
 
-// Site checks expect exactly one taylorurl.com link besides /status; a second reads as a
-// hand-made credit beside the shared bar.
 const attribution = (withVersion.match(/href="https:\/\/www\.taylorurl\.com"/g) || []).length
 check('signs the page exactly once', attribution === 1, `${attribution} attribution link(s)`)
 
 check('shows the version it was given', withVersion.includes('2026.35.3'), 'version missing')
 check('omits the version when given none', !/\d+\.\d+\.\d+/.test(bare), bare)
 check('shows the year it was given', dated.includes('2019'), 'year not honoured')
-check(
-  'falls back to the current year',
-  bare.includes(String(new Date().getFullYear())),
-  'no year rendered'
-)
+
+// The bar reads the year in Chicago, which trails UTC in the last hours of December.
+const chicagoYear = new Date().toLocaleString('en-US', {
+  timeZone: 'America/Chicago',
+  year: 'numeric',
+})
+check('falls back to the current year in Chicago', bare.includes(chicagoYear), 'no year rendered')
 
 // The bar shows the footer's background, so it sets no color of its own.
 check('paints no ground', withVersion.includes('background: transparent'), 'ground is painted')

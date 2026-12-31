@@ -1,0 +1,16 @@
+{
+  "runs": [
+    {
+      "ran": "2026-12-31",
+      "read": 6,
+      "skipped": 0,
+      "spotted": 0,
+      "left": 0
+    }
+  ],
+  "decisions": {
+    "src/components/footers/__tests__/SplitRail.test.mjs": "the year case reads the Chicago year, because the bar does; the machine's year differs from it in the last hours of December.",
+    "src/components/footers/SplitRail.js": "the CSS comment inside STYLE stays; it is part of the text sent to the page, not a comment on the code, and the shipped bytes do not change."
+  },
+  "misses": []
+}
